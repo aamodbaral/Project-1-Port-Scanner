@@ -1,0 +1,136 @@
+# 🔍 Python Port Scanner (Cybersecurity Project)
+
+A simple but powerful **multi-threaded port scanner** built using Python. This project is designed for beginners to understand core cybersecurity concepts like **networking, sockets, ports, and concurrency**.
+
+---
+
+## 🚀 Features
+
+* Scans open ports on a target IP address
+* Fast scanning using ThreadPoolExecutor (multi-threading)
+* Handles socket connections safely
+* Scans full port range (1–65535)
+* Lightweight and beginner-friendly
+
+---
+
+## 🛠 Requirements
+
+* Python 3.x
+
+No external libraries required.
+
+Built-in modules used:
+
+* socket
+* concurrent.futures
+
+---
+
+## 📦 Installation
+
+Clone the repository:
+
+```bash
+git clone <your-repo-link>
+cd port-scanner
+```
+
+Or download the script manually.
+
+---
+
+## ▶️ Usage
+
+Run the program:
+
+```bash
+python scanner.py
+```
+
+Enter the target IP address:
+
+```text
+Enter the target IP address: 192.168.1.1
+```
+
+Example output:
+
+```text
+Scanning target 192.168.1.1
+==========================================================
+Port 22 is open
+Port 80 is open
+Port 443 is open
+```
+
+---
+
+## ⚙️ How It Works
+
+1. User enters a target IP address
+2. Program creates a thread pool (max 200 workers)
+3. Each thread scans a port using TCP connection
+4. If connection is successful → port is open
+5. Results are printed in real time
+
+---
+
+## 🔥 Core Code Logic
+
+### Socket Creation
+
+```python
+socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+```
+
+### Port Check
+
+```python
+result = s.connect_ex((target, port))
+```
+
+* `0` → Port is open
+* Non-zero → Port is closed
+
+### Threading
+
+```python
+ThreadPoolExecutor(max_workers=200)
+```
+
+Allows multiple ports to be scanned simultaneously.
+
+---
+
+## ⚠️ Disclaimer
+
+This tool is for **educational purposes only**.
+
+Do NOT use it on:
+
+* Networks you do not own
+* Systems without permission
+
+Unauthorized scanning is illegal.
+
+---
+
+## 📈 Future Improvements
+
+* Banner grabbing
+* Service detection
+* CLI arguments (like Nmap style)
+* Save results to file
+* Async version (faster scanning)
+
+---
+
+## 👨‍💻 Learning Outcome
+
+After building this project, you will understand:
+
+* How port scanners work internally
+* How TCP connections are tested
+* Basics of concurrency in Python
+* Foundation for penetratio
